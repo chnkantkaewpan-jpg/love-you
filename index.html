@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รักเค้าไหม?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .question {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .result {
+            font-size: 2em;
+            color: #e74c3c;
+            margin-bottom: 30px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-love {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-love:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-no-love {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+            transition: all 0.5s ease;
+        }
+
+        .btn-no-love:hover {
+            transform: scale(0.95);
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .meme-container {
+            margin: 20px 0;
+            min-height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .meme {
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        .meme img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .result.show {
+            display: block;
+            animation: pulse 1s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1 class="question" id="question">รักเค้าไหม? 💕</h1>
+        <div class="meme-container" id="memeContainer"></div>
+        <div class="result" id="result">รักที่บี๋ที่สุดเลย 💖✨</div>
+        
+        <div class="buttons" id="buttons">
+            <button class="btn-love" onclick="selectLove()">รัก 💕</button>
+            <button class="btn-no-love" id="btnNoLove" onclick="shrinkButton()">ไม่รัก</button>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const btnNoLove = document.getElementById('btnNoLove');
+        const memes = [
+            'https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif', // เศร้า
+            'https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif', // ร้องไห้
+            'https://media.giphy.com/media/12Pb87uq0Vwq2c/giphy.gif', // โกรธ
+            'https://media.giphy.com/media/jquDWJfPUMCiI/giphy.gif', // โมโห
+            'https://media.giphy.com/media/L95W4wv8nnb9K/giphy.gif'  // งอน
+        ];
+        
+        function shrinkButton() {
+            clickCount++;
+            const noLoveSize = Math.max(0.3, 1 - (clickCount * 0.15));
+            const loveSize = 1 + (clickCount * 0.2);
+            
+            btnNoLove.style.transform = `scale(${noLoveSize})`;
+            btnNoLove.style.opacity = noLoveSize;
+            
+            const btnLove = document.querySelector('.btn-love');
+            btnLove.style.transform = `scale(${loveSize})`;
+            
+            // แสดงมีม
+            const memeContainer = document.getElementById('memeContainer');
+            memeContainer.innerHTML = `<div class="meme"><img src="${memes[clickCount - 1]}" alt="reaction"></div>`;
+            
+            if (clickCount >= 5) {
+                btnNoLove.style.display = 'none';
+            }
+        }
+
+        function selectLove() {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('buttons').style.display = 'none';
+            document.getElementById('result').classList.add('show');
+            
+            createHearts();
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
